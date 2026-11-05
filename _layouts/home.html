@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=3">
 </head>
 <body>
@@ -39,7 +39,7 @@
       <h1 class="head__name">Haopeng Li</h1>
       <p class="head__role">M.Phil. Student, HKUST(GZ)<span class="sep">/</span>Research Intern, NVIDIA Research</p>
       <ul class="head__links">
-        <li><a href="mailto:{{ site.author.email }}"><svg><use href="#i-mail"/></svg>Email</a></li>
+        <li><a class="is-primary" href="mailto:{{ site.author.email }}"><svg><use href="#i-mail"/></svg>Email</a></li>
         <li><a href="{{ site.author.googlescholar }}"><svg><use href="#i-scholar"/></svg>Google Scholar</a></li>
         <li><a href="https://github.com/{{ site.author.github }}"><svg><use href="#i-github"/></svg>GitHub</a></li>
       </ul>
@@ -74,7 +74,7 @@
         </p>
         <p class="item__built">Built on <a href="#pub-sol-attn">Sol-Attn</a> and <a href="#pub-pisa">PISA</a></p>
         <ul class="item__links">
-          <li><a href="https://github.com/NVlabs/Sana/tree/sol-engine"><svg><use href="#i-github"/></svg>Code</a><span class="stars" data-repo-stars="NVlabs/Sana"></span></li>
+          <li><a href="https://github.com/NVlabs/Sana/tree/sol-engine"><svg><use href="#i-github"/></svg>Code<span class="stars" data-repo-stars="NVlabs/Sana"></span></a></li>
           <li><a href="https://nvlabs.github.io/Sana/Sol-Engine/docs/"><svg><use href="#i-globe"/></svg>Docs</a></li>
           <li><a href="https://arxiv.org/abs/2606.23743"><svg><use href="#i-paper"/></svg>Report</a></li>
         </ul>
@@ -98,7 +98,7 @@
         <h3 class="item__title"><a href="https://github.com/fla-org/flash-bidirectional-linear-attention">Flash Bidirectional Linear Attention</a></h3>
         <p class="item__desc">A Triton library of efficient bidirectional linear-attention kernels, part of the fla-org ecosystem.</p>
         <ul class="item__links">
-          <li><a href="https://github.com/fla-org/flash-bidirectional-linear-attention"><svg><use href="#i-github"/></svg>Code</a><span class="stars" data-repo-stars="fla-org/flash-bidirectional-linear-attention"></span></li>
+          <li><a href="https://github.com/fla-org/flash-bidirectional-linear-attention"><svg><use href="#i-github"/></svg>Code<span class="stars" data-repo-stars="fla-org/flash-bidirectional-linear-attention"></span></a></li>
         </ul>
       </div>
     </article>
@@ -116,9 +116,9 @@
       <div class="item__body">
         <h3 class="item__title"><a href="{{ p.links[0].url }}">{{ p.title }}</a></h3>
         <p class="pub__authors">{{ p.authors | replace: me, me_html }}</p>
-        <p class="pub__venue{% if p.conf %} pub__venue--conf{% endif %}">{{ p.venue }}</p>
         <ul class="item__links">
-          {% for l in p.links %}<li><a href="{{ l.url }}"><svg><use href="#i-{{ l.icon }}"/></svg>{{ l.label }}</a>{% if l.repo %}<span class="stars" data-repo-stars="{{ l.repo }}"></span>{% endif %}</li>{% endfor %}
+          <li class="venue{% if p.conf %} venue--conf{% endif %}">{{ p.venue }}</li>
+          {% for l in p.links %}<li><a href="{{ l.url }}"><svg><use href="#i-{{ l.icon }}"/></svg>{{ l.label }}{% if l.repo %}<span class="stars" data-repo-stars="{{ l.repo }}"></span>{% endif %}</a></li>{% endfor %}
         </ul>
       </div>
     </article>

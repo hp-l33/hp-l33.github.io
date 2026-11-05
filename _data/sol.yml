@@ -1,18 +1,18 @@
 # Sol-Engine timeline, newest first (rendered oldest → newest).
-# Keep each desc to one or two sentences; wrap numbers in <b class="hl">…</b>.
+# Keep each desc to one or two short sentences.
 - date: "Oct 2026"
   title: "Sol-Refiner · Open-H3-Regenerate"
-  desc: 'Open 2K regeneration for MiniMax-H3 in three diffusion steps: <b class="hl">22.45 s</b> per clip on one B200, <b class="hl">5×</b> faster than the official API.'
+  desc: "2K regeneration for MiniMax-H3 in 3 steps: 22.45 s per clip on one B200, 5× faster than the official API."
   url: "https://nvlabs.github.io/Sana/Open-H3-Regenerate-2K/"
 
 - date: "Sep 2026"
   title: "Sol-H3"
-  desc: 'Production MiniMax-H3 with native audio: a 5-second clip in <b class="hl">1.65 s</b> on 8× B300, <b class="hl">40 s</b> on an RTX 5090 and <b class="hl">56 s</b> on a DGX Spark.'
+  desc: "Production MiniMax-H3 inference: a 5s clip in 1.65 s on 8× B300, 40 s on an RTX 5090 and 56 s on a DGX Spark."
   url: "https://nvlabs.github.io/Sana/Sol-Engine/Sol-H3/"
 
 - date: "Aug 2026"
   title: "MiniMax-H3 day-one optimization"
-  desc: 'Day-one deployment of the 33B MiniMax-H3: <b class="hl">3.95×</b> end-to-end on 8× GB200 after 4.5 hours of tuning.'
+  desc: "Day-one deployment of the 33B MiniMax-H3 with a 3.95× end-to-end speedup on 8× GB200."
   url: "https://nvlabs.github.io/Sana/Sol-Engine/H3/"
 
 - date: "Jul 2026"

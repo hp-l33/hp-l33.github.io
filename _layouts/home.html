@@ -26,7 +26,6 @@
   <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0"/></symbol>
   <symbol id="i-paper" viewBox="0 0 16 16"><path d="M4 1.75h5.25L12.5 5v9.25h-8.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 2v3.25h3.25M6 8.5h4.5M6 11h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
   <symbol id="i-globe" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.8 1.9 2.6 3.9 2.6 6.25S9.8 12.35 8 14.25C6.2 12.35 5.4 10.35 5.4 8S6.2 3.65 8 1.75z"/></g></symbol>
-  <symbol id="i-star" viewBox="0 0 16 16"><path fill="currentColor" d="m8 1.2 2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z"/></symbol>
 </svg>
 
 <main class="page">
@@ -60,33 +59,35 @@
   <section class="sec" id="projects">
     <h2 class="sec__title">Projects</h2>
 
-    <article class="item proj">
-      <a class="lockup" href="https://github.com/NVlabs/Sana/tree/sol-engine" aria-label="NVIDIA SANA Sol-Engine">
-        <span class="lockup__nv">{% include nvidia-logo.svg %}</span>
-        <span class="lockup__div" aria-hidden="true"></span>
-        <img class="lockup__sana" src="{{ '/images/brand/sana.png' | relative_url }}" alt="" width="360" height="118">
-        <span class="lockup__word"><strong>Sol-Engine</strong><small>Video Inference</small></span>
-      </a>
-      <div class="item__body">
-        <h3 class="item__title"><a href="https://github.com/NVlabs/Sana/tree/sol-engine">Sol Video Inference Engine</a></h3>
-        <p class="item__desc">
-          An agent-native, full-stack acceleration framework for video generation at NVIDIA, composing sparse attention,
-          kernel fusion, caching and quantization into one acceleration line per model.
-        </p>
-        <ul class="item__links">
-          <li><a href="https://github.com/NVlabs/Sana/tree/sol-engine"><svg><use href="#i-github"/></svg>Code<span class="stars" data-repo-stars="NVlabs/Sana"></span></a></li>
+    <article class="proj">
+      <div class="proj__top">
+        <a class="lockup" href="https://github.com/NVlabs/Sana/tree/sol-engine" aria-label="NVIDIA SANA Sol-Engine">
+          <span class="lockup__nv">{% include nvidia-logo.svg %}</span>
+          <span class="lockup__div" aria-hidden="true"></span>
+          <img class="lockup__sana" src="{{ '/images/brand/sana.png' | relative_url }}" alt="" width="360" height="118">
+          <span class="lockup__word"><strong>Sol-Engine</strong><small>Video Inference</small></span>
+        </a>
+        <div class="proj__intro">
+          <h3 class="item__title"><a href="https://github.com/NVlabs/Sana/tree/sol-engine">Sol Video Inference Engine</a></h3>
+          <p class="item__desc">An agent-native, full-stack acceleration framework for video generation at NVIDIA, composing sparse attention, kernel fusion, caching and quantization into one acceleration line per model.</p>
+        </div>
+        <ul class="item__links proj__links">
+          <li><a href="https://github.com/NVlabs/Sana/tree/sol-engine"><svg><use href="#i-github"/></svg>Code</a></li>
           <li><a href="https://nvlabs.github.io/Sana/Sol-Engine/docs/"><svg><use href="#i-globe"/></svg>Docs</a></li>
           <li><a href="https://arxiv.org/abs/2606.23743"><svg><use href="#i-paper"/></svg>Report</a></li>
         </ul>
-        <ol class="milestones">
-          {% for m in site.data.sol %}
-          <li>
-            <time>{{ m.date }}</time>
-            <div><a href="{{ m.url }}">{{ m.title }}</a><p>{{ m.desc }}</p></div>
-          </li>
-          {% endfor %}
-        </ol>
       </div>
+      <ol class="updates">
+        {% for m in site.data.sol %}
+        <li>
+          <a class="update" href="{{ m.url }}">
+            <time>{{ m.date }}</time>
+            <span class="update__title">{{ m.title }}</span>
+            <span class="update__desc">{{ m.desc }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ol>
     </article>
   </section>
 
@@ -114,7 +115,7 @@
             {%- endfor -%}
           </p>
           <ul class="item__links">
-            <li><span class="venue{% if p.conf %} venue--conf{% endif %}">{{ p.venue }}</span></li>
+            {% if p.conf %}<li><span class="venue">{{ p.venue }}</span></li>{% endif %}
             {% for l in p.links %}<li><a href="{{ l.url }}"><svg><use href="#i-{{ l.icon }}"/></svg>{{ l.label }}</a></li>{% endfor %}
           </ul>
         </div>

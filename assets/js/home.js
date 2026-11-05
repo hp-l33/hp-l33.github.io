@@ -38,30 +38,4 @@
     });
   });
 
-  /* ---------- GitHub stars ---------- */
-  var repos = {};
-  $$('[data-repo-stars]').forEach(function (el) {
-    (repos[el.dataset.repoStars] = repos[el.dataset.repoStars] || []).push(el);
-  });
-  var fmt = function (n) { return n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'k' : String(n); };
-  var KEY = 'gh-stars-v3';
-  var cache = {};
-  try { cache = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (e) {}
-  var paint = function (repo, n) {
-    if (!n) return;
-    repos[repo].forEach(function (el) { el.innerHTML = '<svg><use href="#i-star"/></svg>' + fmt(n); });
-  };
-  Object.keys(repos).forEach(function (repo) {
-    if (cache[repo] != null) { paint(repo, cache[repo]); return; }
-    if (!window.fetch) return;
-    fetch('https://api.github.com/repos/' + repo)
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d || d.stargazers_count == null) return;
-        cache[repo] = d.stargazers_count;
-        try { sessionStorage.setItem(KEY, JSON.stringify(cache)); } catch (e) {}
-        paint(repo, d.stargazers_count);
-      })
-      .catch(function () {});
-  });
 })();

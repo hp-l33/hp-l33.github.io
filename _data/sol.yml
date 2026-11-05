@@ -1,30 +1,21 @@
-# Sol-Engine milestones shown under the project, newest first.
+# Sol-Engine updates shown under the project, newest first.
+# Keep speed numbers inside `desc`; nothing is shown on the right.
 - date: "Oct 2026"
-  title: "Open-H3-Regenerate-2K"
-  desc: "768P → 2K in 3 steps on one B200"
-  metric: "22.45 s"
+  title: "Sol-Refiner · Open-H3-Regenerate-2K"
+  desc: "An open replacement for MiniMax's 2K regeneration API: a 768P H3 draft is redrawn at 2560×1440 in three diffusion steps, 22.45 s per 5-second clip on one B200, 5× faster than the official API."
   url: "https://nvlabs.github.io/Sana/Open-H3-Regenerate-2K/"
 
 - date: "Sep 2026"
   title: "Sol-H3"
-  desc: "5 s MiniMax-H3 video with audio on 8× B300"
-  metric: "1.65 s"
+  desc: "Production MiniMax-H3 inference with native audio. A 5-second 1344×768 video takes 1.65 s on 8× B300, 40 s on a single RTX 5090, and 56 s on one DGX Spark."
   url: "https://nvlabs.github.io/Sana/Sol-Engine/Sol-H3/"
 
 - date: "Aug 2026"
-  title: "MiniMax-H3 Super Acceleration"
-  desc: "end-to-end on one GB200"
-  metric: "22.2×"
-  url: "https://nvlabs.github.io/Sana/Sol-Engine/H3-Super-Acceleration/"
-
-- date: "Aug 2026"
   title: "MiniMax-H3 day-one optimization"
-  desc: "8× GB200, done in 4.5 hours"
-  metric: "3.95×"
+  desc: "3.95× end-to-end speedup for the 33B MiniMax-H3 on 8× GB200 within 4.5 hours, with no distillation, fine-tuning or calibration."
   url: "https://nvlabs.github.io/Sana/Sol-Engine/H3/"
 
 - date: "Jul 2026"
   title: "Sol-Attn"
-  desc: "HunyuanVideo-13B end-to-end"
-  metric: "5.03×"
-  url: "https://arxiv.org/abs/2607.24027"
+  desc: "Training-free attention sparsification that routes, computes and corrects blocks on the fly inside a single online-softmax pass."
+  url: "https://nvlabs.github.io/Sana/Sol-Attn/"

@@ -19,7 +19,6 @@
 </head>
 <body>
 {% assign me = site.author.name %}
-{% assign me_html = '<span class="me">' | append: me | append: '</span>' %}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-mail" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5"/><path d="m2.25 4 5.75 4.5L13.75 4"/></g></symbol>
@@ -62,17 +61,18 @@
     <h2 class="sec__title">Projects</h2>
 
     <article class="item proj">
-      <a class="item__media proj__logo" href="https://github.com/NVlabs/Sana/tree/sol-engine" tabindex="-1" aria-hidden="true">
-        <img src="{{ '/images/project-sol-engine-logo.png' | relative_url }}" alt="" width="595" height="119">
+      <a class="lockup" href="https://github.com/NVlabs/Sana/tree/sol-engine" aria-label="NVIDIA SANA Sol-Engine">
+        <span class="lockup__nv">{% include nvidia-logo.svg %}</span>
+        <span class="lockup__div" aria-hidden="true"></span>
+        <img class="lockup__sana" src="{{ '/images/brand/sana.png' | relative_url }}" alt="" width="360" height="118">
+        <span class="lockup__word"><strong>Sol-Engine</strong><small>Video Inference</small></span>
       </a>
       <div class="item__body">
         <h3 class="item__title"><a href="https://github.com/NVlabs/Sana/tree/sol-engine">Sol Video Inference Engine</a></h3>
         <p class="item__desc">
-          Agent-native, full-stack acceleration for video generation at NVIDIA — sparse attention, kernel fusion,
-          caching, quantization and context parallelism composed into one acceleration line per model
-          (MiniMax-H3, LTX-2.5, Wan, HunyuanVideo, Cosmos3, SANA-Video).
+          An agent-native, full-stack acceleration framework for video generation at NVIDIA, composing sparse attention,
+          kernel fusion, caching and quantization into one acceleration line per model.
         </p>
-        <p class="item__built">Built on <a href="#pub-sol-attn">Sol-Attn</a> and <a href="#pub-pisa">PISA</a></p>
         <ul class="item__links">
           <li><a href="https://github.com/NVlabs/Sana/tree/sol-engine"><svg><use href="#i-github"/></svg>Code<span class="stars" data-repo-stars="NVlabs/Sana"></span></a></li>
           <li><a href="https://nvlabs.github.io/Sana/Sol-Engine/docs/"><svg><use href="#i-globe"/></svg>Docs</a></li>
@@ -82,24 +82,10 @@
           {% for m in site.data.sol %}
           <li>
             <time>{{ m.date }}</time>
-            <span><a href="{{ m.url }}">{{ m.title }}</a><span class="ms__desc"> · {{ m.desc }}</span></span>
-            <b>{{ m.metric }}</b>
+            <div><a href="{{ m.url }}">{{ m.title }}</a><p>{{ m.desc }}</p></div>
           </li>
           {% endfor %}
         </ol>
-      </div>
-    </article>
-
-    <article class="item proj">
-      <a class="item__media proj__logo" href="https://github.com/fla-org/flash-bidirectional-linear-attention" tabindex="-1" aria-hidden="true">
-        <img class="logo-fla" src="{{ '/images/project-fla-logo.png' | relative_url }}" alt="" width="353" height="106">
-      </a>
-      <div class="item__body">
-        <h3 class="item__title"><a href="https://github.com/fla-org/flash-bidirectional-linear-attention">Flash Bidirectional Linear Attention</a></h3>
-        <p class="item__desc">A Triton library of efficient bidirectional linear-attention kernels, part of the fla-org ecosystem.</p>
-        <ul class="item__links">
-          <li><a href="https://github.com/fla-org/flash-bidirectional-linear-attention"><svg><use href="#i-github"/></svg>Code<span class="stars" data-repo-stars="fla-org/flash-bidirectional-linear-attention"></span></a></li>
-        </ul>
       </div>
     </article>
   </section>
@@ -113,13 +99,23 @@
       <article class="pub" id="pub-{{ p.id }}">
         <a class="pub__thumb" href="{{ p.links[0].url }}" tabindex="-1" aria-hidden="true">
           <img src="{{ p.thumb | relative_url }}" alt="" loading="lazy">
-          <span class="venue{% if p.conf %} venue--conf{% endif %}">{{ p.venue }}</span>
         </a>
         <div class="pub__body">
           <h3 class="item__title"><a href="{{ p.links[0].url }}">{{ p.title }}</a></h3>
-          <p class="pub__authors">{{ p.authors | replace: me, me_html }}</p>
+          {% assign au = p.authors | split: ", " %}{% assign n = au.size %}{% assign tail = n | minus: 2 %}
+          <p class="pub__authors{% if n > 8 %} is-folded{% endif %}">
+            {%- for x in au -%}
+              {%- assign i = forloop.index -%}
+              {%- assign mid = false -%}
+              {%- if n > 8 and i > 3 and i <= tail and x != me -%}{%- assign mid = true -%}{%- endif -%}
+              {%- if mid -%}<span class="au-mid">{%- endif -%}
+              {%- if x == me -%}<span class="me">{{ x }}</span>{%- else -%}{{ x }}{%- endif -%}{%- unless forloop.last -%}, {% endunless -%}
+              {%- if mid -%}</span>{%- endif -%}
+            {%- endfor -%}
+          </p>
           <ul class="item__links">
-            {% for l in p.links %}<li><a href="{{ l.url }}"><svg><use href="#i-{{ l.icon }}"/></svg>{{ l.label }}{% if l.repo %}<span class="stars" data-repo-stars="{{ l.repo }}"></span>{% endif %}</a></li>{% endfor %}
+            <li><span class="venue{% if p.conf %} venue--conf{% endif %}">{{ p.venue }}</span></li>
+            {% for l in p.links %}<li><a href="{{ l.url }}"><svg><use href="#i-{{ l.icon }}"/></svg>{{ l.label }}</a></li>{% endfor %}
           </ul>
         </div>
       </article>

@@ -22,7 +22,7 @@
   thumb: images/papers/pisa.jpg
   links:
     - { label: "arXiv", icon: paper, url: "https://arxiv.org/abs/2602.01077" }
-    - { label: "Code", icon: github, url: "https://github.com/xie-lab-ml/piecewise-sparse-attention", repo: "xie-lab-ml/piecewise-sparse-attention" }
+    - { label: "Code", icon: github, url: "https://github.com/xie-lab-ml/piecewise-sparse-attention" }
 
 - id: arpg
   title: "Autoregressive Image Generation with Randomized Parallel Decoding"
@@ -34,7 +34,18 @@
   links:
     - { label: "arXiv", icon: paper, url: "https://arxiv.org/abs/2503.10568" }
     - { label: "Page", icon: globe, url: "/ARPG/" }
-    - { label: "Code", icon: github, url: "https://github.com/hp-l33/ARPG", repo: "hp-l33/ARPG" }
+    - { label: "Code", icon: github, url: "https://github.com/hp-l33/ARPG" }
+
+- id: sol-refiner
+  title: "SoL-Refiner: Speed-of-Light One-Step Refinement for High-Resolution Video"
+  authors: "Haozhe Liu, Tian Ye, Shuchen Xue, Sensen Gao, Yitong Li, Junsong Chen, Haopeng Li, Jincheng Yu, Duomin Wang, Ruihua Zhang, Lei Zhu, Jia-Wang Bian, Song Han, Enze Xie"
+  venue: "Tech Report"
+  year: 2026
+  thumb: images/papers/sol-refiner.jpg
+  links:
+    - { label: "arXiv", icon: paper, url: "https://arxiv.org/abs/2609.37969" }
+    - { label: "Page", icon: globe, url: "https://nvlabs.github.io/Sana/Sol-Refiner/" }
+    - { label: "Code", icon: github, url: "https://github.com/NVlabs/Sana/tree/sol-engine/models/sol-refiner" }
 
 - id: sol-engine
   title: "Sol Video Inference Engine: Agent-Native Full-Stack Acceleration Framework for Efficient Video Generation"
@@ -57,13 +68,3 @@
   links:
     - { label: "arXiv", icon: paper, url: "https://arxiv.org/abs/2605.04569" }
     - { label: "Code", icon: github, url: "https://github.com/xie-lab-ml/LIVEditor/tree/main" }
-
-- id: aim
-  title: "Scalable Autoregressive Image Generation with Mamba"
-  authors: "Haopeng Li, Jinyue Yang, Kexin Wang, Xuerui Qiu, Yuhong Chou, Xin Li, Guoqi Li"
-  venue: "Preprint"
-  year: 2024
-  thumb: images/papers/aim.jpg
-  links:
-    - { label: "arXiv", icon: paper, url: "https://arxiv.org/abs/2408.12245" }
-    - { label: "Code", icon: github, url: "https://github.com/hp-l33/AiM", repo: "hp-l33/AiM" }

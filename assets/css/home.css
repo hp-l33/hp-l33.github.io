@@ -87,10 +87,10 @@ svg { width: 14px; height: 14px; flex: none; }
 .head__avatar {
   width: 112px; height: 112px;
   flex: none;
-  padding: 6px;
   border-radius: 28px;
-  background: var(--green-wash);
-  object-fit: contain;
+  border: 1px solid var(--line);
+  background: #fff;
+  object-fit: cover;
   transition: transform .5s cubic-bezier(.34, 1.4, .64, 1);
 }
 .head__avatar:hover { transform: rotate(-6deg) scale(1.03); }

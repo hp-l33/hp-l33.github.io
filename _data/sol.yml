@@ -1,21 +1,21 @@
 # Sol-Engine timeline, newest first (rendered oldest → newest).
-# Keep each desc to one or two short sentences.
+# Keep each desc to a single short line.
 - date: "Oct 2026"
   title: "Sol-Refiner · Open-H3-Regenerate"
-  desc: "2K regeneration for MiniMax-H3 in 3 steps: 22.45 s per clip on one B200, 5× faster than the official API."
+  desc: "2K in 3 steps, 5× faster than the API"
   url: "https://nvlabs.github.io/Sana/Open-H3-Regenerate-2K/"
 
 - date: "Sep 2026"
   title: "Sol-H3"
-  desc: "Production MiniMax-H3 inference: a 5s clip in 1.65 s on 8× B300, 40 s on RTX 5090, 56 s on DGX Spark."
+  desc: "5s clip in 1.65 s on 8× B300"
   url: "https://nvlabs.github.io/Sana/Sol-Engine/Sol-H3/"
 
 - date: "Aug 2026"
   title: "MiniMax-H3 day-one optimization"
-  desc: "Day-one deployment of the 33B MiniMax-H3 with a 3.95× end-to-end speedup on 8× GB200."
+  desc: "3.95× end-to-end on 8× GB200"
   url: "https://nvlabs.github.io/Sana/Sol-Engine/H3/"
 
 - date: "Jul 2026"
   title: "Sol-Attn"
-  desc: "Training-free sparse attention that selects blocks on the fly inside a single online-softmax pass."
+  desc: "Training-free sparse attention"
   url: "https://nvlabs.github.io/Sana/Sol-Attn/"

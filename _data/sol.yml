@@ -1,7 +1,7 @@
 # Sol-Engine updates shown under the project, newest first.
 # Keep speed numbers inside `desc`; nothing is shown on the right.
 - date: "Oct 2026"
-  title: "Sol-Refiner · Open-H3-Regenerate-2K"
+  title: "Sol-Refiner · Open-H3-Regenerate"
   desc: "An open replacement for MiniMax's 2K regeneration API: a 768P H3 draft is redrawn at 2560×1440 in three diffusion steps, 22.45 s per 5-second clip on one B200, 5× faster than the official API."
   url: "https://nvlabs.github.io/Sana/Open-H3-Regenerate-2K/"
 

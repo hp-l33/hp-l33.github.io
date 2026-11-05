@@ -39,7 +39,7 @@
       <h1 class="head__name">Haopeng Li</h1>
       <p class="head__role">M.Phil. Student, HKUST(GZ)<span class="sep">/</span>Research Intern, NVIDIA Research</p>
       <ul class="head__links">
-        <li><a class="is-primary" href="mailto:{{ site.author.email }}"><svg><use href="#i-mail"/></svg>Email</a></li>
+        <li><a href="mailto:{{ site.author.email }}"><svg><use href="#i-mail"/></svg>Email</a></li>
         <li><a href="{{ site.author.googlescholar }}"><svg><use href="#i-scholar"/></svg>Google Scholar</a></li>
         <li><a href="https://github.com/{{ site.author.github }}"><svg><use href="#i-github"/></svg>GitHub</a></li>
       </ul>
@@ -63,7 +63,7 @@
 
     <article class="item proj">
       <a class="item__media proj__logo" href="https://github.com/NVlabs/Sana/tree/sol-engine" tabindex="-1" aria-hidden="true">
-        <img src="{{ '/images/project-sol-engine-logo.png' | relative_url }}" alt="" width="300" height="62">
+        <img src="{{ '/images/project-sol-engine-logo.png' | relative_url }}" alt="" width="595" height="119">
       </a>
       <div class="item__body">
         <h3 class="item__title"><a href="https://github.com/NVlabs/Sana/tree/sol-engine">Sol Video Inference Engine</a></h3>
@@ -92,7 +92,7 @@
 
     <article class="item proj">
       <a class="item__media proj__logo" href="https://github.com/fla-org/flash-bidirectional-linear-attention" tabindex="-1" aria-hidden="true">
-        <img src="{{ '/images/project-fla-logo.png' | relative_url }}" alt="" width="160" height="48">
+        <img class="logo-fla" src="{{ '/images/project-fla-logo.png' | relative_url }}" alt="" width="353" height="106">
       </a>
       <div class="item__body">
         <h3 class="item__title"><a href="https://github.com/fla-org/flash-bidirectional-linear-attention">Flash Bidirectional Linear Attention</a></h3>
@@ -108,21 +108,23 @@
   <section class="sec" id="publications">
     <h2 class="sec__title">Publications <a class="sec__aside" href="{{ site.author.googlescholar }}">Full list on Google Scholar</a></h2>
 
-    {% for p in site.data.publications %}
-    <article class="item pub" id="pub-{{ p.id }}">
-      <a class="item__media pub__thumb" href="{{ p.links[0].url }}" tabindex="-1" aria-hidden="true">
-        <img src="{{ p.thumb | relative_url }}" alt="" loading="lazy">
-      </a>
-      <div class="item__body">
-        <h3 class="item__title"><a href="{{ p.links[0].url }}">{{ p.title }}</a></h3>
-        <p class="pub__authors">{{ p.authors | replace: me, me_html }}</p>
-        <ul class="item__links">
-          <li class="venue{% if p.conf %} venue--conf{% endif %}">{{ p.venue }}</li>
-          {% for l in p.links %}<li><a href="{{ l.url }}"><svg><use href="#i-{{ l.icon }}"/></svg>{{ l.label }}{% if l.repo %}<span class="stars" data-repo-stars="{{ l.repo }}"></span>{% endif %}</a></li>{% endfor %}
-        </ul>
-      </div>
-    </article>
-    {% endfor %}
+    <div class="pubs">
+      {% for p in site.data.publications %}
+      <article class="pub" id="pub-{{ p.id }}">
+        <a class="pub__thumb" href="{{ p.links[0].url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ p.thumb | relative_url }}" alt="" loading="lazy">
+          <span class="venue{% if p.conf %} venue--conf{% endif %}">{{ p.venue }}</span>
+        </a>
+        <div class="pub__body">
+          <h3 class="item__title"><a href="{{ p.links[0].url }}">{{ p.title }}</a></h3>
+          <p class="pub__authors">{{ p.authors | replace: me, me_html }}</p>
+          <ul class="item__links">
+            {% for l in p.links %}<li><a href="{{ l.url }}"><svg><use href="#i-{{ l.icon }}"/></svg>{{ l.label }}{% if l.repo %}<span class="stars" data-repo-stars="{{ l.repo }}"></span>{% endif %}</a></li>{% endfor %}
+          </ul>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
   </section>
 
   <footer class="foot">

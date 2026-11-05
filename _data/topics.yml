@@ -1,0 +1,6 @@
+# Research directions shown in the filter bar. `key` is referenced by
+# publications.yml and the project cards in _layouts/home.html.
+- { key: attention, label: "Efficient attention" }
+- { key: systems, label: "Inference systems" }
+- { key: video, label: "Video generation" }
+- { key: ar, label: "Autoregressive models" }

@@ -77,8 +77,8 @@
           <li><a href="https://arxiv.org/abs/2606.23743"><svg><use href="#i-paper"/></svg>Report</a></li>
         </ul>
       </div>
-      <ol class="updates">
-        {% for m in site.data.sol %}
+      <ol class="updates" aria-label="Sol-Engine timeline">
+        {% for m in site.data.sol reversed %}
         <li>
           <a class="update" href="{{ m.url }}">
             <time>{{ m.date }}</time>

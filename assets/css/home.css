@@ -228,25 +228,63 @@ svg { width: 14px; height: 14px; flex: none; }
 .lockup__word strong { font-family: var(--display); font-size: 16px; font-weight: 600; letter-spacing: -0.025em; white-space: nowrap; }
 .lockup__word small { margin-top: 5px; color: var(--ink-3); font: 500 9px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
 
+/* updates as a left-to-right timeline */
 .updates {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
-  padding: 0;
+  padding: 4px 0 6px;
   list-style: none;
   border-top: 1px solid var(--line);
 }
-.updates li + li { border-left: 1px solid var(--line); }
+.updates li { position: relative; }
+.updates li::before {                /* the axis, drawn per column so it reads as one line */
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: 27px;
+  height: 1px;
+  background: var(--line);
+}
+.updates li:first-child::before { left: 22px; }
+.updates li:last-child::before { right: auto; width: 22px; }
 .update {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 14px 18px 16px;
+  padding: 16px 22px 16px 22px;
+  border-radius: 12px;
   transition: background .2s;
 }
-.update:hover { background: color-mix(in srgb, var(--fresh) 45%, transparent); }
-.update time { color: var(--ink-3); font: 400 11.5px/1.4 var(--mono); }
-.update__title { margin-top: 6px; font-size: 14px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; transition: color .2s; }
+.update:hover { background: color-mix(in srgb, var(--fresh) 40%, transparent); }
+.update time {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  padding-right: 10px;
+  background: var(--card);
+  color: var(--ink-3);
+  font: 400 11.5px/22px var(--mono);
+}
+.update:hover time { background: color-mix(in srgb, var(--fresh) 40%, var(--card)); }
+.update time::before {               /* node */
+  content: "";
+  width: 9px; height: 9px;
+  flex: none;
+  margin-left: -4px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 50%;
+  background: var(--card);
+  transition: border-color .2s, background .2s;
+}
+.updates li:last-child .update time::before { border-color: var(--green); background: var(--green); box-shadow: 0 0 0 4px var(--fresh); }
+.updates li:last-child .update time { color: var(--green-ink); font-weight: 500; }
+.update:hover time::before { border-color: var(--green); }
+.update__title { margin-top: 8px; font-size: 14px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; transition: color .2s; }
 .update:hover .update__title { color: var(--green-ink); }
 .update__desc { margin-top: 5px; color: var(--ink-2); font-size: 13px; line-height: 1.5; }
 
@@ -332,9 +370,15 @@ svg { width: 14px; height: 14px; flex: none; }
 @media (max-width: 980px) {
   .proj__top { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px; }
   .lockup { justify-self: start; }
-  .updates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .updates li:nth-child(3) { border-left: 0; }
-  .updates li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .updates { grid-template-columns: minmax(0, 1fr); padding: 6px 0 8px; }
+  .updates li::before, .updates li:first-child::before, .updates li:last-child::before {
+    left: 22px; right: auto; width: 1px; height: auto; top: 0; bottom: 0;
+  }
+  .updates li:first-child::before { top: 27px; }
+  .updates li:last-child::before { bottom: auto; height: 27px; }
+  .update { padding: 14px 18px 14px 22px; }
+  .update__title, .update__desc { padding-left: 19px; }
+  .update time, .update:hover time { background: transparent; }
   .pubs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -345,8 +389,6 @@ svg { width: 14px; height: 14px; flex: none; }
   .head__name { font-size: 26px; }
   .head__role { font-size: 14.5px; }
   .sep { display: block; height: 0; overflow: hidden; margin: 0; }
-  .updates { grid-template-columns: minmax(0, 1fr); }
-  .updates li + li { border-left: 0; border-top: 1px solid var(--line); }
   .lockup { gap: 10px; padding: 12px 14px; }
   .nv-logo { width: 72px; }
   .lockup__sana { width: 54px; }

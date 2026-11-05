@@ -1,0 +1,26 @@
+# Media coverage of Sol-Engine. Add `url:` to any entry to make it a link
+# (e.g. the mp.weixin.qq.com article address).
+
+- outlet: "深AI"
+  date: "2026.11.03"
+  title: "英伟达用中国模型，补了自己的短板"
+
+- outlet: "AGI头条"
+  date: "2026.10.31"
+  title: "英伟达深挖 MiniMax H3：再造 4K 神器！"
+
+- outlet: "涌现一号 · AI 早报"
+  date: "2026.10.31"
+  title: "英伟达与 MIT 团队开源基于 MiniMax H3 的视频增强方案，最高支持 4K 重生成"
+
+- outlet: "健康科技论坛"
+  date: "2026.10.29"
+  title: "英伟达开源 MiniMax H3 的 4K 视频直出项目！盲测比官方更强"
+
+- outlet: "AI解析新纪元"
+  date: "2026.10.27"
+  title: "Sol-H3：33B 视频模型，1.434 秒出片"
+
+- outlet: "MintPick AI精选"
+  date: "2026.10.26"
+  title: "NVIDIA SANA 团队的 Sol-H3 在 8×B300 上 6.6 秒生成 15 秒 768p 带音频视频"

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ site.author.name }} · Efficient Generative AI</title>
+  <meta name="description" content="Haopeng Li — M.Phil. student at HKUST(GZ) and research intern at NVIDIA Research, working on efficient generative AI and ML systems: sparse attention, video inference engines, fast diffusion.">
+  <meta property="og:title" content="{{ site.author.name }}">
+  <meta property="og:description" content="Efficient Generative AI · ML Systems. Sol-Engine, Sol-Attn, PISA, ARPG.">
+  <meta property="og:url" content="{{ site.url }}">
+  <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32x32.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=1">
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      try { var t = localStorage.getItem('theme'); if (t) d.dataset.theme = t; } catch (e) {}
+      // never leave content hidden if the main script fails to load
+      setTimeout(function () { if (!window.__homeReady) d.classList.add('motion-off'); }, 2500);
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+{% assign me = site.author.name %}
+{% assign me_html = '<span class="me">' | append: me | append: '</span>' %}
+
+<header class="bar">
+  <div class="wrap bar__inner">
+    <a class="bar__id" href="#top" aria-label="Back to top">
+      <img src="{{ '/images/profile.png' | relative_url }}" alt="" width="28" height="28">
+      <span>Haopeng Li</span>
+    </a>
+    <nav class="bar__nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#papers">Papers</a>
+      <a href="#news">News</a>
+      <a href="#contact">Contact</a>
+      <button class="theme" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ─── Hero ───────────────────────────────────────── -->
+  <section class="hero wrap">
+    <div class="hero__text">
+      <p class="eyebrow"><span class="dot"></span>Efficient Generative AI&ensp;·&ensp;ML Systems</p>
+      <h1 class="hero__name">Haopeng<br>Li</h1>
+      <p class="hero__lede">I make generative models <em>fast</em> — from sparse-attention kernels to full-stack video inference engines.</p>
+      <p class="hero__bio">
+        M.Phil. student at <b>HKUST(GZ)</b> and research intern at
+        <a href="https://research.nvidia.com/labs/eai/">NVIDIA Research</a>, working with
+        <a href="https://xieenze.github.io/">Enze Xie</a> on the SANA team.
+        Previously a visiting student at <b>Westlake University</b> with
+        <a href="https://huanwang.tech">Prof. Huan Wang</a>.
+      </p>
+      <ul class="hero__links">
+        <li><a href="mailto:{{ site.author.email }}">Email</a></li>
+        <li><a href="{{ site.author.googlescholar }}">Google Scholar<span class="cites" data-cites hidden></span></a></li>
+        <li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>
+      </ul>
+    </div>
+
+    <figure class="mask" aria-label="Animated block-sparse attention mask">
+      <div class="mask__frame">
+        <span class="mask__axis mask__axis--k">keys →</span>
+        <span class="mask__axis mask__axis--q">queries →</span>
+        <svg class="mask__grid" viewBox="0 0 240 240" role="img" aria-hidden="true"></svg>
+      </div>
+      <figcaption>
+        <span>Fig. 0 — block-sparse attention, routed on the fly</span>
+        <span class="mask__stat"><b data-density>—</b> kept&ensp;<b data-speed>—</b></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ─── Now ────────────────────────────────────────── -->
+  <section class="wrap now" aria-label="Affiliations">
+    <ol class="now__list">
+      <li><span class="now__when">2026 —</span><span class="now__what">Research Intern</span><span class="now__where">NVIDIA Research · Efficient AI</span></li>
+      <li><span class="now__when">2025 —</span><span class="now__what">M.Phil. Student</span><span class="now__where">HKUST (Guangzhou)</span></li>
+      <li><span class="now__when">2025</span><span class="now__what">Visiting Student</span><span class="now__where">Westlake University</span></li>
+    </ol>
+  </section>
+
+  <!-- ─── 01 Work ────────────────────────────────────── -->
+  <section class="sec wrap" id="work">
+    <header class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="sec__title">Featured work</h2>
+    </header>
+
+    <article class="sol">
+      <div class="sol__top">
+        <div>
+          <p class="sol__kicker">NVIDIA SANA team · 2026</p>
+          <h3 class="sol__title">Sol Video Inference Engine</h3>
+          <p class="sol__desc">
+            An agent-native, full-stack acceleration framework for video generation. Sparse attention, kernel fusion,
+            caching, low-precision compute and context parallelism compose into one acceleration line per model —
+            and new models such as MiniMax-H3 are taken from release to production speed in hours.
+            I build its sparse-attention backend, <a href="https://nvlabs.github.io/Sana/Sol-Attn/">Sol-Attn</a>, and the MiniMax-H3 acceleration stack.
+          </p>
+        </div>
+        <img class="sol__logo" src="{{ '/images/project-sol-engine-logo.png' | relative_url }}" alt="Sol-Engine" width="300" height="62">
+      </div>
+
+      <dl class="sol__stats">
+        <div><dt>22.2<i>×</i></dt><dd>MiniMax-H3 Super Acceleration · 5 s 768p video on one GB200</dd></div>
+        <div><dt>1.65<i>s</i></dt><dd>Sol-H3 · 5 s of video with native audio on 8× B300, faster than playback</dd></div>
+        <div><dt>3.95<i>×</i></dt><dd>MiniMax-H3 day-one optimization on 8× GB200, done in 4.5 hours</dd></div>
+        <div><dt>5.03<i>×</i></dt><dd>HunyuanVideo-13B end-to-end with Sol-Attn kernels</dd></div>
+      </dl>
+
+      <div class="sol__foot">
+        <ul class="chips" aria-label="Supported models">
+          <li>MiniMax-H3</li><li>LTX-2.5</li><li>Wan 2.1 / 2.2</li><li>HunyuanVideo</li><li>Cosmos3</li><li>SANA-Video</li><li>LingBot-Video</li>
+        </ul>
+        <ul class="links">
+          <li><a href="https://github.com/NVlabs/Sana/tree/sol-engine" data-repo="NVlabs/Sana">Code</a></li>
+          <li><a href="https://nvlabs.github.io/Sana/Sol-Engine/docs/">Docs</a></li>
+          <li><a href="https://nvlabs.github.io/Sana/Sol-Engine/H3/">H3 blog</a></li>
+          <li><a href="https://arxiv.org/abs/2606.23743">Report</a></li>
+        </ul>
+      </div>
+
+      {% if site.data.press.size > 0 %}
+      <div class="press">
+        <p class="press__label">In the press</p>
+        <ul class="press__list">
+          {% for p in site.data.press %}
+          <li>
+            {% if p.url %}<a href="{{ p.url }}">{% endif %}
+            <span class="press__title">{{ p.title }}</span>
+            <span class="press__meta">{{ p.outlet }} · {{ p.date }}</span>
+            {% if p.url %}</a>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </article>
+
+    <div class="side-projects">
+      <a class="side" href="https://github.com/fla-org/flash-bidirectional-linear-attention">
+        <img src="{{ '/images/project-fla-logo.png' | relative_url }}" alt="" width="80" height="24">
+        <span class="side__body">
+          <span class="side__title">Flash Bidirectional Linear Attention</span>
+          <span class="side__desc">A Triton library of efficient bidirectional linear-attention kernels, part of the fla-org ecosystem.</span>
+        </span>
+        <span class="side__meta" data-repo-stars="fla-org/flash-bidirectional-linear-attention">fla-org ↗</span>
+      </a>
+      <a class="side" href="https://github.com/xie-lab-ml/piecewise-sparse-attention">
+        <span class="side__glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="side__body">
+          <span class="side__title">Piecewise Sparse Attention</span>
+          <span class="side__desc">Kernels behind PISA — exact attention on critical blocks, cheap approximation on the rest. Used inside Sol-Engine's LTX and Wan lines.</span>
+        </span>
+        <span class="side__meta" data-repo-stars="xie-lab-ml/piecewise-sparse-attention">xie-lab-ml ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── 02 Papers ──────────────────────────────────── -->
+  <section class="sec wrap" id="papers">
+    <header class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="sec__title">Publications</h2>
+      <p class="sec__aside">Selected · <a href="{{ site.author.googlescholar }}">full list on Scholar</a></p>
+    </header>
+
+    <ol class="pubs">
+      {% for p in site.data.publications %}
+      <li class="pub">
+        <div class="pub__meta">
+          <span class="venue{% if p.conf %} venue--conf{% endif %}">{{ p.venue }}</span>
+        </div>
+        <div class="pub__body">
+          <h3 class="pub__title"><a href="{{ p.links[0].url }}">{{ p.title }}</a></h3>
+          <p class="pub__authors">{{ p.authors | replace: me, me_html }}</p>
+          {% if p.note %}<p class="pub__note">{{ p.note }}</p>{% endif %}
+          <ul class="links">
+            {% for l in p.links %}<li><a href="{{ l.url }}"{% if l.repo %} data-repo="{{ l.repo }}"{% endif %}>{{ l.label }}</a></li>{% endfor %}
+          </ul>
+        </div>
+        {% if p.thumb %}
+        <a class="pub__thumb" href="{{ p.links[0].url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ p.thumb | relative_url }}" alt="" loading="lazy">
+        </a>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <!-- ─── 03 News ────────────────────────────────────── -->
+  <section class="sec wrap" id="news">
+    <header class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="sec__title">News</h2>
+    </header>
+
+    <ol class="news" data-fold="7">
+      {% for n in site.data.news %}
+      <li class="news__item">
+        <time>{{ n.date }}</time>
+        <span class="tag tag--{{ n.tag }}">{{ n.tag }}</span>
+        <p>{{ n.text }}{% if n.url %} <a class="more" href="{{ n.url }}" aria-label="Read more">↗</a>{% endif %}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    <button class="fold" type="button" hidden>Show all <span data-fold-count></span></button>
+  </section>
+
+  <!-- ─── 04 Honors ──────────────────────────────────── -->
+  <section class="sec wrap" id="honors">
+    <header class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="sec__title">Honors</h2>
+    </header>
+    <ul class="honors">
+      <li><time>2025</time><span>Postgraduate Studentship</span><span class="honors__org">HKUST(GZ)</span></li>
+      <li><time>2021</time><span>National Scholarship</span><span class="honors__org">Ministry of Education of China</span></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap foot__inner">
+    <p class="foot__big">Fast generation is a <em>systems</em> problem.<br>Let's talk.</p>
+    <div class="foot__contact">
+      <button class="email" type="button" data-email="{{ site.author.email }}">
+        <span>{{ site.author.email }}</span><span class="email__hint" aria-live="polite">copy</span>
+      </button>
+      <ul class="links">
+        <li><a href="{{ site.author.googlescholar }}">Scholar</a></li>
+        <li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>
+      </ul>
+    </div>
+    <div class="foot__base">
+      <span>© {{ site.time | date: '%Y' }} Haopeng Li</span>
+      <span>Updated {{ site.time | date: '%b %Y' }}</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ '/assets/js/home.js' | relative_url }}?v=1" defer></script>
+</body>
+</html>

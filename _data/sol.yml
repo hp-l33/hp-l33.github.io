@@ -1,46 +1,30 @@
-# Sol-Engine milestones, newest first. `hn` = Hacker News item id (optional).
+# Sol-Engine milestones shown under the project, newest first.
 - date: "Oct 2026"
   title: "Open-H3-Regenerate-2K"
-  desc: "768P → 2K regeneration in 3 steps on one B200"
+  desc: "768P → 2K in 3 steps on one B200"
   metric: "22.45 s"
   url: "https://nvlabs.github.io/Sana/Open-H3-Regenerate-2K/"
 
-- date: "Oct 2026"
-  title: "StreamRender-H3"
-  desc: "Game engine + two-step streaming diffusion renderer"
-  metric: "real-time"
-  url: "https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/"
-  hn: 50052902
-
 - date: "Sep 2026"
   title: "Sol-H3"
-  desc: "5 s video with audio on 8× B300, faster than playback"
+  desc: "5 s MiniMax-H3 video with audio on 8× B300"
   metric: "1.65 s"
   url: "https://nvlabs.github.io/Sana/Sol-Engine/Sol-H3/"
-  hn: 49601347
-
-- date: "Sep 2026"
-  title: "Sol-H3 on DGX Spark"
-  desc: "Production MiniMax-H3 on a single desktop GB10"
-  metric: "56 s"
-  url: "https://nvlabs.github.io/Sana/Sol-Engine/Sol-H3-Spark/"
-  hn: 49673316
 
 - date: "Aug 2026"
   title: "MiniMax-H3 Super Acceleration"
-  desc: "4-step H3 draft + 3-step LTX-2.5 refine, one GB200"
+  desc: "end-to-end on one GB200"
   metric: "22.2×"
   url: "https://nvlabs.github.io/Sana/Sol-Engine/H3-Super-Acceleration/"
-  hn: 49435520
 
 - date: "Aug 2026"
   title: "MiniMax-H3 day-one optimization"
-  desc: "8× GB200, no distillation, done in 4.5 hours"
+  desc: "8× GB200, done in 4.5 hours"
   metric: "3.95×"
   url: "https://nvlabs.github.io/Sana/Sol-Engine/H3/"
 
 - date: "Jul 2026"
-  title: "Sol-Attn kernels"
-  desc: "HunyuanVideo-13B end-to-end, SM89–SM120 kernels"
+  title: "Sol-Attn"
+  desc: "HunyuanVideo-13B end-to-end"
   metric: "5.03×"
   url: "https://arxiv.org/abs/2607.24027"

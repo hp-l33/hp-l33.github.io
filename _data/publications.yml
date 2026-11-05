@@ -1,73 +1,68 @@
 # Selected publications, newest first. "Haopeng Li" is highlighted automatically.
 # thumb:  first-page render of the paper (images/papers/*.jpg)
-# topics: keys from _data/topics.yml — drive the filter bar
-# first:  true when I am the first author (drives the "First author" toggle)
+# id:     anchor used by project "Built on" links (#pub-<id>)
 
-- title: "Sol-Attn: Accelerating Video Generation Inference via On-the-Fly Attention Sparsification"
+- id: sol-attn
+  title: "Sol-Attn: Accelerating Video Generation Inference via On-the-Fly Attention Sparsification"
   authors: "Haopeng Li, Yitong Li, Junsong Chen, Tian Ye, Haozhe Liu, Jincheng Yu, Duomin Wang, Ruihua Zhang, Zeke Xie, Enze Xie, Song Han"
   venue: "Tech Report"
   year: 2026
-  first: true
-  topics: [attention, systems, video]
   thumb: images/papers/sol-attn.jpg
   links:
     - { label: "arXiv", icon: paper, url: "https://arxiv.org/abs/2607.24027" }
     - { label: "Page", icon: globe, url: "https://nvlabs.github.io/Sana/Sol-Attn/" }
     - { label: "Code", icon: github, url: "https://github.com/NVlabs/Sana/tree/sol-engine" }
 
-- title: "PISA: Piecewise Sparse Attention Is Wiser for Efficient Diffusion Transformers"
+- id: pisa
+  title: "PISA: Piecewise Sparse Attention Is Wiser for Efficient Diffusion Transformers"
   authors: "Haopeng Li, Shitong Shao, Wenliang Zhong, Zikai Zhou, Lichen Bai, Hui Xiong, Zeke Xie"
   venue: "NeurIPS 2026"
   conf: true
   year: 2026
-  first: true
-  topics: [attention, video]
   thumb: images/papers/pisa.jpg
   links:
     - { label: "arXiv", icon: paper, url: "https://arxiv.org/abs/2602.01077" }
     - { label: "Code", icon: github, url: "https://github.com/xie-lab-ml/piecewise-sparse-attention", repo: "xie-lab-ml/piecewise-sparse-attention" }
 
-- title: "Autoregressive Image Generation with Randomized Parallel Decoding"
+- id: arpg
+  title: "Autoregressive Image Generation with Randomized Parallel Decoding"
   authors: "Haopeng Li, Jinyue Yang, Guoqi Li, Huan Wang"
   venue: "ICLR 2026"
   conf: true
   year: 2026
-  first: true
-  topics: [ar]
   thumb: images/papers/arpg.jpg
   links:
     - { label: "arXiv", icon: paper, url: "https://arxiv.org/abs/2503.10568" }
     - { label: "Page", icon: globe, url: "/ARPG/" }
     - { label: "Code", icon: github, url: "https://github.com/hp-l33/ARPG", repo: "hp-l33/ARPG" }
 
-- title: "Sol Video Inference Engine: Agent-Native Full-Stack Acceleration Framework for Efficient Video Generation"
+- id: sol-engine
+  title: "Sol Video Inference Engine: Agent-Native Full-Stack Acceleration Framework for Efficient Video Generation"
   authors: "Yitong Li, Junsong Chen, Haopeng Li, Haozhe Liu, Jincheng Yu, Ligeng Zhu, Ping Luo, Song Han, Enze Xie"
   venue: "Tech Report"
   year: 2026
-  topics: [systems, video]
   thumb: images/papers/sol-engine.jpg
   links:
     - { label: "arXiv", icon: paper, url: "https://arxiv.org/abs/2606.23743" }
     - { label: "Docs", icon: globe, url: "https://nvlabs.github.io/Sana/Sol-Engine/docs/" }
     - { label: "Code", icon: github, url: "https://github.com/NVlabs/Sana/tree/sol-engine" }
 
-- title: "LIVEditor-14B: Lightning Unified Video Editing via In-Context Sparse Attention"
+- id: liveditor
+  title: "LIVEditor-14B: Lightning Unified Video Editing via In-Context Sparse Attention"
   authors: "Shitong Shao, Zikai Zhou, Haopeng Li, Yingwei Song, Wenliang Zhong, Lichen Bai, Zeke Xie"
   venue: "ICML 2026"
   conf: true
   year: 2026
-  topics: [attention, video]
   thumb: images/papers/liveditor.jpg
   links:
     - { label: "arXiv", icon: paper, url: "https://arxiv.org/abs/2605.04569" }
     - { label: "Code", icon: github, url: "https://github.com/xie-lab-ml/LIVEditor/tree/main" }
 
-- title: "Scalable Autoregressive Image Generation with Mamba"
+- id: aim
+  title: "Scalable Autoregressive Image Generation with Mamba"
   authors: "Haopeng Li, Jinyue Yang, Kexin Wang, Xuerui Qiu, Yuhong Chou, Xin Li, Guoqi Li"
   venue: "Preprint"
   year: 2024
-  first: true
-  topics: [ar]
   thumb: images/papers/aim.jpg
   links:
     - { label: "arXiv", icon: paper, url: "https://arxiv.org/abs/2408.12245" }

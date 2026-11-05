@@ -7,7 +7,7 @@
 
 - date: "Sep 2026"
   title: "Sol-H3"
-  desc: "Production MiniMax-H3 inference: a 5s clip in 1.65 s on 8× B300, 40 s on an RTX 5090 and 56 s on a DGX Spark."
+  desc: "Production MiniMax-H3 inference: a 5s clip in 1.65 s on 8× B300, 40 s on RTX 5090, 56 s on DGX Spark."
   url: "https://nvlabs.github.io/Sana/Sol-Engine/Sol-H3/"
 
 - date: "Aug 2026"

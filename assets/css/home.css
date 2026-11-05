@@ -97,14 +97,6 @@ svg { width: 14px; height: 14px; flex: none; }
 .head__links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 14.5px; }
 .head__links a { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-2); transition: color .2s; }
 .head__links a:hover { color: var(--green-ink); }
-.cites {
-  margin-left: 2px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--green-wash);
-  color: var(--green-ink);
-  font: 500 11.5px/1.5 var(--mono);
-}
 
 /* ---------- sections ---------- */
 

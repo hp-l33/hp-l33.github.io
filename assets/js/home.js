@@ -18,17 +18,6 @@
   window.addEventListener('resize', measurePan, { passive: true });
   measurePan();
 
-  /* ---------- Google Scholar citations (google-scholar-stats branch) ---------- */
-  var cites = document.querySelector('[data-cites]');
-  if (cites && window.fetch) {
-    fetch('https://cdn.jsdelivr.net/gh/hp-l33/hp-l33.github.io@google-scholar-stats/gs_data_shieldsio.json')
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (d && d.message) { cites.textContent = d.message; cites.title = d.message + ' citations'; cites.hidden = false; }
-      })
-      .catch(function () {});
-  }
-
   /* ---------- GitHub stars ---------- */
   var repos = {};
   $$('[data-repo-stars]').forEach(function (el) {

@@ -316,25 +316,21 @@ svg { width: 14px; height: 14px; flex: none; }
 }
 .pub__body { display: flex; flex-direction: column; min-width: 0; padding: 6px 0 4px; }
 
-/* first page on a tray: top margin kept, bottom cropped; hover scrolls the page */
+/* first page fills the frame; bottom cropped, hover scrolls the page */
 .pub__thumb {
   position: relative;
   display: block;
   aspect-ratio: 3 / 4;
   overflow: hidden;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: var(--tray);
+  background: #fff;
 }
 .pub__thumb img {
   position: absolute;
-  top: 9%;
-  left: 0; right: 0;
-  width: 84%;
+  top: 0; left: 0;
+  width: 100%;
   height: auto;
-  margin: 0 auto;
-  background: #fff;
-  border-radius: 2px;
-  box-shadow: 0 0 0 1px rgba(27, 28, 30, .06), 0 2px 4px rgba(27, 28, 30, .05), 0 10px 22px -10px rgba(27, 28, 30, .25);
   transition: transform 2.4s cubic-bezier(.45, .05, .35, 1);
 }
 .pub:hover .pub__thumb img { transform: translateY(var(--pan, 0px)); }

@@ -258,7 +258,18 @@ svg { width: 14px; height: 14px; flex: none; }
   border-radius: 12px;
   transition: background .2s;
 }
-.update:hover { background: color-mix(in srgb, var(--fresh) 40%, transparent); }
+.update { isolation: isolate; }
+.update::after {                     /* hover highlight sits below the axis only */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 34px; bottom: 4px;
+  left: 10px; right: 8px;
+  border-radius: 10px;
+  background: transparent;
+  transition: background .2s;
+}
+.update:hover::after { background: color-mix(in srgb, var(--fresh) 40%, transparent); }
 .update time {
   position: relative;
   z-index: 1;
@@ -271,7 +282,6 @@ svg { width: 14px; height: 14px; flex: none; }
   color: var(--ink-3);
   font: 400 11.5px/22px var(--mono);
 }
-.update:hover time { background: color-mix(in srgb, var(--fresh) 40%, var(--card)); }
 .update time::before {               /* node */
   content: "";
   width: 9px; height: 9px;
@@ -384,6 +394,7 @@ svg { width: 14px; height: 14px; flex: none; }
   .update { padding: 14px 18px 14px 22px; }
   .update__title, .update__desc { padding-left: 19px; }
   .update time, .update:hover time { background: transparent; }
+  .update::after { left: 32px; top: 32px; }
   .pubs { grid-template-columns: minmax(0, 1fr); }
 }
 

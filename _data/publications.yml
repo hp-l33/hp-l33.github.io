@@ -24,6 +24,17 @@
     - { label: "arXiv", icon: paper, url: "https://arxiv.org/abs/2602.01077" }
     - { label: "Code", icon: github, url: "https://github.com/xie-lab-ml/piecewise-sparse-attention" }
 
+- id: sana-video-2-5
+  title: "SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation"
+  authors: "Junsong Chen, Shuchen Xue, Yitong Li, Jincheng Yu, Haopeng Li, Haozhe Liu, Jingyu Xin, Daquan Zhou, Ping Luo, Song Han, Enze Xie"
+  venue: "Tech Report"
+  year: 2026
+  thumb: images/papers/sana-video-2-5.jpg
+  links:
+    - { label: "arXiv", icon: paper, url: "https://arxiv.org/abs/2611.37711" }
+    - { label: "Page", icon: globe, url: "https://nvlabs.github.io/Sana/Video25/" }
+    - { label: "Code", icon: github, url: "https://github.com/NVlabs/Sana" }
+
 - id: arpg
   title: "Autoregressive Image Generation with Randomized Parallel Decoding"
   authors: "Haopeng Li, Jinyue Yang, Guoqi Li, Huan Wang"
